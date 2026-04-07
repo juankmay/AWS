@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía VPC AWS — Paso a paso</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:         #0e1117;
+    --surface:    #161b27;
+    --surface2:   #1e2535;
+    --border:     #2a3347;
+    --border2:    #3a4a66;
+    --text:       #e8edf8;
+    --muted:      #7a8aaa;
+    --hint:       #4a5a7a;
+    --aws:        #e8601c;
+    --aws-dim:    rgba(232,96,28,.15);
+    --green:      #2ecc71;
+    --green-dim:  rgba(46,204,113,.12);
+    --green-bdr:  rgba(46,204,113,.3);
+    --blue:       #5b9cf6;
+    --blue-dim:   rgba(91,156,246,.12);
+    --blue-bdr:   rgba(91,156,246,.3);
+    --amber:      #f0a500;
+    --amber-dim:  rgba(240,165,0,.1);
+    --amber-bdr:  rgba(240,165,0,.3);
+    --mono: 'JetBrains Mono', monospace;
+    --display: 'Syne', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--display);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  header {
+    padding: 3rem 2rem 2.5rem;
+    max-width: 860px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--border);
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--aws);
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 20px; height: 2px;
+    background: var(--aws);
+    border-radius: 1px;
+  }
+  h1 {
+    font-size: clamp(26px, 4vw, 42px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -.03em;
+    margin-bottom: 1rem;
+  }
+  h1 span { color: var(--aws); }
+  .subtitle {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.65;
+    font-weight: 400;
+  }
+
+  /* ── PROGRESS ── */
+  .progress-wrap {
+    max-width: 860px; margin: 0 auto;
+    padding: 1.25rem 2rem;
+    display: flex; align-items: center; gap: 14px;
+    position: sticky; top: 0; z-index: 10;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+  .progress-track {
+    flex: 1; height: 3px;
+    background: var(--border);
+    border-radius: 2px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; width: 0%;
+    background: var(--aws);
+    border-radius: 2px;
+    transition: width .4s ease;
+  }
+  .progress-text {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+    min-width: 120px;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 2rem 4rem;
+  }
+
+  /* ── PHASE DIVIDERS ── */
+  .phase {
+    margin-top: 2.5rem;
+    margin-bottom: .5rem;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .phase-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--aws);
+    background: var(--aws-dim);
+    border: 1px solid rgba(232,96,28,.25);
+    padding: 2px 8px;
+    border-radius: 3px;
+    letter-spacing: .08em;
+    white-space: nowrap;
+  }
+  .phase-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .phase-line { flex: 1; height: 1px; background: var(--border); }
+
+  /* ── STEP CARD ── */
+  .step {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: border-color .2s;
+  }
+  .step:hover { border-color: var(--border2); }
+  .step.open  { border-color: var(--aws); }
+  .step.done  { border-color: var(--green-bdr); }
+
+  .step-header {
+    display: flex; align-items: center; gap: 14px;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    user-select: none;
+  }
+  .step-header:hover { background: var(--surface2); }
+
+  .step-badge {
+    width: 30px; height: 30px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-size: 12px; font-weight: 600;
+    flex-shrink: 0;
+    border: 1.5px solid var(--border2);
+    color: var(--muted);
+    background: var(--bg);
+    transition: all .2s;
+  }
+  .step.done  .step-badge { background: var(--green-dim);  border-color: var(--green-bdr); color: var(--green);  }
+  .step.open  .step-badge { background: var(--aws-dim);    border-color: var(--aws);       color: var(--aws);    }
+
+  .step-header-text { flex: 1; }
+  .step-title {
+    font-size: 15px; font-weight: 700;
+    color: var(--text);
+    letter-spacing: -.01em;
+  }
+  .step-meta {
+    font-family: var(--mono); font-size: 10px;
+    color: var(--hint); margin-top: 1px;
+  }
+
+  .step-arrow {
+    font-size: 12px; color: var(--hint);
+    transition: transform .25s;
+    flex-shrink: 0;
+  }
+  .step.open .step-arrow { transform: rotate(180deg); color: var(--aws); }
+
+  /* ── STEP BODY ── */
+  .step-body {
+    display: none;
+    padding: 0 1.25rem 1.25rem;
+    animation: fadeIn .2s ease;
+  }
+  .step.open .step-body { display: block; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .step-body p {
+    font-size: 14px; color: var(--muted); line-height: 1.7;
+    margin-bottom: .75rem; font-weight: 400;
+  }
+  .step-body p strong { color: var(--text); font-weight: 600; }
+
+  /* ── CONSOLE BLOCK ── */
+  .console {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin: .75rem 0;
+    font-family: var(--mono);
+  }
+  .console-head {
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    padding: .4rem .9rem;
+    font-size: 10px; color: var(--hint);
+    letter-spacing: .08em; text-transform: uppercase;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .console-head::before {
+    content: '';
+    display: inline-block;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--aws);
+  }
+  .console-row {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    border-bottom: 1px solid var(--border);
+  }
+  .console-row:last-child { border-bottom: none; }
+  .console-key {
+    padding: .5rem .9rem;
+    font-size: 12px; color: var(--muted);
+    border-right: 1px solid var(--border);
+    display: flex; align-items: center;
+  }
+  .console-val {
+    padding: .5rem .9rem;
+    font-size: 12px; color: var(--text);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .console-val.accent { color: var(--aws); }
+  .console-val.green  { color: var(--green); }
+  .console-val.blue   { color: var(--blue); }
+
+  /* ── CALLOUTS ── */
+  .callout {
+    display: flex; gap: 10px; align-items: flex-start;
+    border-radius: 7px; padding: .7rem 1rem;
+    margin: .75rem 0;
+    font-size: 13px; line-height: 1.55; font-weight: 400;
+  }
+  .callout-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+  .callout.warn  { background: var(--amber-dim); border: 1px solid var(--amber-bdr); color: #d49500; }
+  .callout.info  { background: var(--blue-dim);  border: 1px solid var(--blue-bdr);  color: var(--blue); }
+  .callout.ok    { background: var(--green-dim); border: 1px solid var(--green-bdr); color: var(--green); }
+
+  /* ── SUMMARY TABLE ── */
+  .summary {
+    background: var(--bg);
+    border: 1px solid var(--green-bdr);
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 1rem 0;
+  }
+  .summary-head {
+    background: var(--green-dim);
+    padding: .5rem 1rem;
+    font-size: 11px; font-weight: 600;
+    color: var(--green); letter-spacing: .06em;
+    text-transform: uppercase;
+    font-family: var(--mono);
+    border-bottom: 1px solid var(--green-bdr);
+  }
+  .summary-row {
+    display: grid; grid-template-columns: 160px 1fr;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--mono); font-size: 12px;
+  }
+  .summary-row:last-child { border-bottom: none; }
+  .summary-k { padding: .5rem 1rem; color: var(--muted); border-right: 1px solid var(--border); }
+  .summary-v { padding: .5rem 1rem; color: var(--text); }
+  .pill {
+    display: inline-block; font-size: 10px; font-weight: 600;
+    padding: 1px 7px; border-radius: 10px; margin-left: 6px;
+    vertical-align: middle;
+  }
+  .pill-green { background: var(--green-dim); color: var(--green); border: 1px solid var(--green-bdr); }
+  .pill-blue  { background: var(--blue-dim);  color: var(--blue);  border: 1px solid var(--blue-bdr); }
+
+  /* ── DONE BUTTON ── */
+  .mark-done-btn {
+    margin-top: 1rem;
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--aws-dim);
+    border: 1px solid var(--aws);
+    color: var(--aws);
+    font-family: var(--mono); font-size: 12px; font-weight: 600;
+    padding: .5rem 1.1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background .15s;
+    letter-spacing: .04em;
+  }
+  .mark-done-btn:hover { background: rgba(232,96,28,.25); }
+  .step.done .mark-done-btn {
+    background: var(--green-dim); border-color: var(--green-bdr);
+    color: var(--green);
+  }
+
+  /* ── CHECKLIST ── */
+  .checklist { list-style: none; margin: .5rem 0; }
+  .checklist li {
+    display: flex; align-items: flex-start; gap: 8px;
+    font-size: 13px; color: var(--muted); padding: .3rem 0;
+    line-height: 1.5;
+  }
+  .checklist li::before {
+    content: '→';
+    color: var(--aws); font-family: var(--mono); font-size: 12px;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .checklist li strong { color: var(--text); }
+
+  /* ── FOOTER ── */
+  footer {
+    max-width: 860px; margin: 0 auto;
+    padding: 2rem;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 14px;
+  }
+  .idea-icon { font-size: 22px; flex-shrink: 0; }
+  .idea-text { font-size: 13px; color: var(--muted); line-height: 1.6; font-weight: 400; }
+  .idea-text strong { color: var(--aws); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    header, main, footer { padding-left: 1rem; padding-right: 1rem; }
+    .progress-wrap { padding-left: 1rem; padding-right: 1rem; }
+    .console-row { grid-template-columns: 130px 1fr; }
+    .summary-row { grid-template-columns: 120px 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">AWS Academy · FP Informática</div>
+  <h1>Crear una <span>VPC</span> con<br>subred pública y privada</h1>
+  <p class="subtitle">Guía paso a paso para configurar una red virtual privada en AWS con dos subredes, un Internet Gateway y tablas de enrutamiento.</p>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-track"><div class="progress-fill" id="prog"></div></div>
+  <div class="progress-text" id="prog-text">0 / 7 completados</div>
+</div>
+
+<main>
+
+  <!-- FASE 1 -->
+  <div class="phase">
+    <span class="phase-num">FASE 01</span>
+    <span class="phase-title">Crear la VPC</span>
+    <div class="phase-line"></div>
+  </div>
+
+  <!-- PASO 1 -->
+  <div class="step" id="step-0">
+    <div class="step-header" onclick="toggleStep(0)">
+      <div class="step-badge" id="badge-0">1</div>
+      <div class="step-header-text">
+        <div class="step-title">Ir al servicio VPC en la consola</div>
+        <div class="step-meta">Consola AWS → búsqueda → VPC</div>
+      </div>
+      <div class="step-arrow" id="arrow-0">▼</div>
+    </div>
+    <div class="step-body">
+      <p>Accede a la consola de AWS (o abre el <strong>Learner Lab</strong> y haz clic en el botón <strong>AWS</strong>). En la barra de búsqueda superior escribe <strong>VPC</strong> y selecciona el primer resultado.</p>
+      <div class="callout info">
+        <span class="callout-icon">ℹ</span>
+        Comprueba la región en la esquina superior derecha. En el laboratorio usa <strong>us-east-1 (N. Virginia)</strong> salvo que te indiquen otra.
+      </div>
+      <p>En el panel de VPC, haz clic en el menú lateral <strong>Your VPCs</strong> y luego en el botón naranja <strong>Create VPC</strong>.</p>
+      <button class="mark-done-btn" onclick="markDone(0)">
+        <span id="btn-text-0">✓ Marcar como hecho</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- PASO 2 -->
+  <div class="step" id="step-1">
+    <div class="step-header" onclick="toggleStep(1)">
+      <div class="step-badge" id="badge-1">2</div>
+      <div class="step-header-text">
+        <div class="step-title">Configurar y crear la VPC</div>
+        <div class="step-meta">Nombre · CIDR 10.0.0.0/16</div>
+      </div>
+      <div class="step-arrow" id="arrow-1">▼</div>
+    </div>
+    <div class="step-body">
+      <p>Selecciona la opción <strong>"VPC only"</strong> (no el wizard automático). Rellena los campos siguientes:</p>
+      <div class="console">
+        <div class="console-head">Create VPC — configuración</div>
+        <div class="console-row">
+          <div class="console-key">Resources to create</div>
+          <div class="console-val accent">VPC only</div>
+        </div>
+        <div class="console-row">
+          <div class="console-key">Name tag</div>
+          <div class="console-val">VPC_<em style="color:var(--muted)">&lt;tusiniciales&gt;</em></div>
+        </div>
+        <div class="console-row">
+          <div class="console-key">IPv4 CIDR block</div>
+          <div class="console-val accent">10.0.0.0/16</div>
+        </div>
+        <div class="console-row">
+          <div class="console-key">IPv6 CIDR block</div>
+          <div class="console-val" style="color:var(--muted)">No IPv6 CIDR block</div>
+        </div>
+        <div class="console-row">
+          <div class="console-key">Tenancy</div>
+          <div class="console-val" style="color:var(--muted)">Default</div>
+        </div>
+      </div>
+      <div class="callout warn">
+        <span class="callout-icon">⚠</span>
+        El bloque <strong>/16</strong> te da 65 536 direcciones IP. Es el rango "paraguas" del que saldrán todas las subredes. Las subredes deben tener un rango más pequeño contenido dentro de él.
+      </div>
+      <p>Haz clic en <strong>Create VPC</strong>. Verás el mensaje <em>"VPC created successfully"</em> en verde.</p>
+      <button class="mark-done-btn" onclick="markDone(1)">
+        <span id="btn-text-1">✓ Marcar como hecho</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- FASE 2 -->
+  <div class="phase">
+    <span class="phase-num">FASE 02</span>
+    <span class="phase-title">Crear las subredes</span>
+    <div class="phase-line"></div>
+  </div>
+
+  <!-- PASO 3 -->
+  <div class="step" id="step-2">
+    <div class="step-header" onclick="toggleStep(2)">
+      <div class="step-badge" id="badge-2">3</div>
+      <div class="step-header-text">
+        <div class="step-title">Crear la subred pública</div>
+        <div class="step-meta">vpc_publico · 10.0.1.0/24 · AZ-a</div>
+      </div>
+      <div class="step-arrow" id="arrow-2">▼</div>
+    </div>
+    <div class="step-body">
+      <p>En el menú lateral ve a <strong>Subnets → Create subnet</strong>. Lo primero que pedirá es la VPC: selecciona la que acabas de crear.</p>
+      <div class="console">
+        <div class="console-head">Subred pública — configuración</div>
+        <div class="console-row">
+          <div class="console-key">VPC ID</div>
+          <div class="console-val accent">VPC_&lt;tusiniciales&gt;</div>
+        </div>
+        <div class="console-row">
+          <div class="console-key">Subnet name</div>
+          <div class="console-val green">vpc_publico</div>
+        </div>
+        <div class="console-row">
+          <div class="console-key">Availability Zone</div>
+          <div class="console-val">us-east-1<strong>a</strong> <span style="color:var(--hint)">(primera AZ)</span></div>
+        </div>
+        <div class="console-row">
+          <div class="console-key">IPv4 CIDR block</div>
+          <div class="console-val accent">10.0.1.0/24</div>
+        </div>
+      </div>
+      <div class="callout warn">
+        <span class="callout-icon">⚠</span>
+        El <strong>/24</strong> te da 256 direcciones; AWS reserva 5 internamente, así que quedan <strong>251 utilizables</strong>. El rango debe estar dentro del /16 de la VPC.
+      </div>
+      <p>No hagas clic en "Create" todavía — en la misma pantalla puedes añadir la segunda subred a continuación.</p>
+      <button class="mark-done-btn" onclick="markDone(2)">
+        <span id="btn-text-2">✓ Marcar como hecho</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- PASO 4 -->
+  <div class="step" id="step-3">
+    <div class="step-header" onclick="toggleStep(3)">
+      <div class="step-badge" id="badge-3">4</div>
+      <div class="step-header-text">
+        <div class="step-title">Crear la subred privada (misma pantalla)</div>
+        <div class="step-meta">vpc_privado · 10.0.2.0/24 · AZ-b</div>
+      </div>
+      <div class="step-arrow" id="arrow-3">▼</div>
+    </div>
+    <div class="step-body">
+      <p>Desplázate hacia abajo y haz clic en <strong>"Add new subnet"</strong>. Aparece un segundo bloque de configuración:</p>
+      <div class="console">
+        <div class="console-head">Subred privada — configuración</div>
+        <div class="console-row">
+          <div class="console-key">Subnet name</div>
+          <div class="console-val blue">vpc_privado</div>
+        </div>
+        <div class="console-row">
+          <div class="console-key">Availability Zone</div>
+          <div class="console-val">us-east-1<strong>b</strong> <span style="color:var(--hint)">(AZ diferente)</span></div>
+        </div>
+        <div class="console-row">
+          <div class="console-key">IPv4 CIDR block</div>
+          <div class="console-val accent">10.0.2.0/24</div>
+        </div>
+      </div>
+      <div class="callout info">
+        <span class="callout-icon">ℹ</span>
+        Usar una <strong>AZ diferente</strong> para cada subred es buena práctica: si una zona falla, la otra sigue operativa. Esto es la base de la alta disponibilidad.
+      </div>
+      <p>Ahora sí haz clic en <strong>Create subnet</strong>. Las dos subredes se crean a la vez.</p>
+      <button class="mark-done-btn" onclick="markDone(3)">
+        <span id="btn-text-3">✓ Marcar como hecho</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- FASE 3 -->
+  <div class="phase">
+    <span class="phase-num">FASE 03</span>
+    <span class="phase-title">Internet Gateway y enrutamiento</span>
+    <div class="phase-line"></div>
+  </div>
+
+  <!-- PASO 5 -->
+  <div class="step" id="step-4">
+    <div class="step-header" onclick="toggleStep(4)">
+      <div class="step-badge" id="badge-4">5</div>
+      <div class="step-header-text">
+        <div class="step-title">Crear y adjuntar el Internet Gateway</div>
+        <div class="step-meta">IGW → Attach to VPC</div>
+      </div>
+      <div class="step-arrow" id="arrow-4">▼</div>
+    </div>
+    <div class="step-body">
+      <p>En el menú lateral ve a <strong>Internet Gateways → Create internet gateway</strong>:</p>
+      <div class="console">
+        <div class="console-head">Internet Gateway — configuración</div>
+        <div class="console-row">
+          <div class="console-key">Name tag</div>
+          <div class="console-val">IGW_&lt;tusiniciales&gt;</div>
+        </div>
+      </div>
+      <p>Tras crearlo, selecciónalo en la lista. Ve a <strong>Actions → Attach to VPC</strong> y elige tu VPC. Confirma con <strong>Attach internet gateway</strong>.</p>
+      <div class="callout warn">
+        <span class="callout-icon">⚠</span>
+        Solo puede haber <strong>un Internet Gateway por VPC</strong>. Si intentas añadir un segundo, AWS mostrará el error <em>"Only one Internet Gateway can be attached to a VPC"</em>.
+      </div>
+      <div class="callout info">
+        <span class="callout-icon">ℹ</span>
+        Sin este paso la subred pública no tiene salida a Internet aunque tenga el nombre "pública". El IGW es la puerta de enlace física entre tu VPC e Internet.
+      </div>
+      <button class="mark-done-btn" onclick="markDone(4)">
+        <span id="btn-text-4">✓ Marcar como hecho</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- PASO 6 -->
+  <div class="step" id="step-5">
+    <div class="step-header" onclick="toggleStep(5)">
+      <div class="step-badge" id="badge-5">6</div>
+      <div class="step-header-text">
+        <div class="step-title">Crear la tabla de rutas pública</div>
+        <div class="step-meta">Route table · 0.0.0.0/0 → IGW · asociar vpc_publico</div>
+      </div>
+      <div class="step-arrow" id="arrow-5">▼</div>
+    </div>
+    <div class="step-body">
+      <p>Ve a <strong>Route Tables → Create route table</strong>:</p>
+      <div class="console">
+        <div class="console-head">Route table — configuración</div>
+        <div class="console-row">
+          <div class="console-key">Name</div>
+          <div class="console-val">RT_publica_&lt;tusiniciales&gt;</div>
+        </div>
+        <div class="console-row">
+          <div class="console-key">VPC</div>
+          <div class="console-val accent">VPC_&lt;tusiniciales&gt;</div>
+        </div>
+      </div>
+      <p>Una vez creada, selecciónala y ve a la pestaña <strong>Routes → Edit routes → Add route</strong>:</p>
+      <div class="console">
+        <div class="console-head">Ruta hacia Internet</div>
+        <div class="console-row">
+          <div class="console-key">Destination</div>
+          <div class="console-val accent">0.0.0.0/0</div>
+        </div>
+        <div class="console-row">
+          <div class="console-key">Target</div>
+          <div class="console-val green">Internet Gateway → IGW_&lt;tusiniciales&gt;</div>
+        </div>
+      </div>
+      <div class="callout info">
+        <span class="callout-icon">ℹ</span>
+        La ruta <strong>0.0.0.0/0</strong> significa "cualquier tráfico que no sepa a dónde va, mándalo al IGW". Eso es exactamente lo que convierte una subred en pública.
+      </div>
+      <p>Guarda las rutas. Ahora ve a la pestaña <strong>Subnet associations → Edit subnet associations</strong>. Marca <strong>solo vpc_publico</strong>. No asocies vpc_privado aquí — eso la mantiene privada.</p>
+      <button class="mark-done-btn" onclick="markDone(5)">
+        <span id="btn-text-5">✓ Marcar como hecho</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- FASE 4 -->
+  <div class="phase">
+    <span class="phase-num">FASE 04</span>
+    <span class="phase-title">Verificación final</span>
+    <div class="phase-line"></div>
+  </div>
+
+  <!-- PASO 7 -->
+  <div class="step" id="step-6">
+    <div class="step-header" onclick="toggleStep(6)">
+      <div class="step-badge" id="badge-6">7</div>
+      <div class="step-header-text">
+        <div class="step-title">Habilitar IP pública automática en la subred pública</div>
+        <div class="step-meta">Edit subnet settings → auto-assign IPv4</div>
+      </div>
+      <div class="step-arrow" id="arrow-6">▼</div>
+    </div>
+    <div class="step-body">
+      <p>Ve a <strong>Subnets</strong>, selecciona <strong>vpc_publico</strong> y haz clic en <strong>Actions → Edit subnet settings</strong>:</p>
+      <div class="console">
+        <div class="console-head">Subnet settings — vpc_publico</div>
+        <div class="console-row">
+          <div class="console-key">Auto-assign IPv4</div>
+          <div class="console-val green">✓ Enable auto-assign public IPv4 address</div>
+        </div>
+      </div>
+      <p>Guarda. A partir de ahora cualquier instancia EC2 lanzada en <strong>vpc_publico</strong> recibirá automáticamente una IP pública.</p>
+      <div class="callout warn">
+        <span class="callout-icon">⚠</span>
+        <strong>No actives</strong> esta opción en vpc_privado. Así te aseguras de que la base de datos u otros recursos privados nunca sean accesibles directamente desde Internet.
+      </div>
+
+      <div class="callout ok">
+        <span class="callout-icon">✓</span>
+        Tu VPC está completamente configurada. Comprueba el resumen a continuación.
+      </div>
+
+      <div class="summary">
+        <div class="summary-head">Resumen — recursos creados</div>
+        <div class="summary-row">
+          <div class="summary-k">VPC</div>
+          <div class="summary-v">VPC_ABC — <strong>10.0.0.0/16</strong></div>
+        </div>
+        <div class="summary-row">
+          <div class="summary-k">Subred pública</div>
+          <div class="summary-v">vpc_publico — <strong>10.0.1.0/24</strong> — AZ-a <span class="pill pill-green">con IGW</span></div>
+        </div>
+        <div class="summary-row">
+          <div class="summary-k">Subred privada</div>
+          <div class="summary-v">vpc_privado — <strong>10.0.2.0/24</strong> — AZ-b <span class="pill pill-blue">sin IGW</span></div>
+        </div>
+        <div class="summary-row">
+          <div class="summary-k">Internet Gateway</div>
+          <div class="summary-v">IGW_ABC — adjunto a VPC_ABC</div>
+        </div>
+        <div class="summary-row">
+          <div class="summary-k">Route table</div>
+          <div class="summary-v">RT_publica_ABC — 0.0.0.0/0 → IGW — asociada a vpc_publico</div>
+        </div>
+      </div>
+
+      <p style="margin-top:1rem;"><strong>Siguiente paso:</strong> lanza una instancia EC2 en <strong>vpc_publico</strong> y comprueba que tiene salida a Internet haciendo <code style="background:var(--bg);color:var(--aws);padding:1px 5px;border-radius:3px;font-family:var(--mono);font-size:12px">ping -c 4 google.com</code> desde la terminal.</p>
+      <button class="mark-done-btn" onclick="markDone(6)">
+        <span id="btn-text-6">✓ Marcar como hecho</span>
+      </button>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="idea-icon">💡</div>
+  <div class="idea-text">
+    <strong>Idea clave:</strong> La subred privada no es privada porque tiene un nombre especial — es privada porque <strong>no tiene ninguna ruta hacia el Internet Gateway</strong>. La tabla de rutas es lo que define todo.
+  </div>
+</footer>
+
+<script>
+  const TOTAL = 7;
+  let openStep = -1;
+  const done = new Set();
+
+  function toggleStep(idx) {
+    const el = document.getElementById('step-' + idx);
+    if (openStep === idx) {
+      el.classList.remove('open');
+      openStep = -1;
+    } else {
+      if (openStep >= 0) document.getElementById('step-' + openStep).classList.remove('open');
+      el.classList.add('open');
+      openStep = idx;
+    }
+  }
+
+  function markDone(idx) {
+    done.add(idx);
+    const el = document.getElementById('step-' + idx);
+    el.classList.remove('open');
+    el.classList.add('done');
+    document.getElementById('badge-' + idx).textContent = '✓';
+    document.getElementById('btn-text-' + idx).textContent = '✓ Completado';
+    openStep = -1;
+    updateProgress();
+    if (idx + 1 < TOTAL) {
+      setTimeout(() => toggleStep(idx + 1), 300);
+    }
+  }
+
+  function updateProgress() {
+    const pct = Math.round((done.size / TOTAL) * 100);
+    document.getElementById('prog').style.width = pct + '%';
+    const label = done.size === TOTAL
+      ? '¡Todo completado! 🎉'
+      : done.size + ' / ' + TOTAL + ' completados';
+    document.getElementById('prog-text').textContent = label;
+  }
+</script>
+</body>
+</html>
