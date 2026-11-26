@@ -1,0 +1,11 @@
+﻿Actividades no presenciales, sesión 3.
+
+
+1. ¿Cuáles son las diferentes categorías de los buckets S3? ¿Qué propósito tiene cada uno? 
+2. ¿Cuánto costaría mantener un bucket S3 estándar para guardar un tera de objetos durante un año? ¿Y en la modalidad Deep Glacier? Usa la región París para menor latencia.
+3. Explica los pasos que darás para crear un bucket que llamarás “fotos” y subir las fotos que encontrarás en gatitos.zip. 
+4. Crea otro bucket llamado (da igual si se hace por consola de administración o por terminal)  “videos” que tenga control de versiones, sea público y que aloje el vídeo gatito adorable.zip.
+5. Desde la consola web. Crea otro bucket que sea público denominado web-estatica.
+   1. Este bucket deberá contener una pequeña página index.html que contenga las fotos y el vídeo que están alojadas en los buckets creados anteriormente. (En la pestaña sesión 3, tienes un generador html online para mayor rapidez)
+6. Configura el bucket para que pueda mostrar páginas web estáticas.
+Para la entrega de este ejercicio se entregará documento con los pantallazos correspondientes a cada paso y la prueba de que la página está cargada y mostrando las imágenes y vídeo.

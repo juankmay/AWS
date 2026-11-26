@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sesión 3 – AWS CLI y servicio S3 · Curso AWS Cloud Computing</title>
+<link rel="stylesheet" href="../assets/estilo.css"></head>
+<body>
+<header class="topbar"><button class="menubtn" onclick="document.body.classList.toggle('navopen')" aria-label="Menú">☰</button>
+<a class="brand" href="../index.html"><span class="logo">AWS</span><span>Cloud Computing<small>262116GE013 · CEP Bollullos Par del Condado – Valverde del Camino</small></span></a></header>
+<div class="wrap">
+<aside class="sidebar"><nav aria-label="Secciones"><ul><li><a href="../index.html" class="">Portada</a></li>
+<li><a href="../paginas/inicio.html" class="">Inicio</a></li>
+<li><a href="../paginas/sesion1.html" class="">Sesión 1</a></li>
+<li><a href="../paginas/sesion2.html" class="">Sesión 2</a></li>
+<li><a href="../paginas/sesion3.html" class="active">Sesión 3</a></li>
+<li><a href="../paginas/sesion4.html" class="">Sesión 4</a></li>
+<li><a href="../paginas/sesion5.html" class="">Sesión 5</a></li>
+<li><a href="../paginas/manual-wordpress.html" class="">Manual WordPress</a></li>
+<li><a href="../paginas/extra.html" class="">Extra</a></li>
+<li><a href="../paginas/fin.html" class="">Fin</a></li>
+<li><a href="../paginas/no-incluido.html" class="">No incluido</a></li></ul></nav>
+<div class="sidefoot"><a href="../Materiales_curso_AWS_Cloud_Computing.docx">Documento Word</a> · <a href="../Materiales_curso_AWS_Cloud_Computing.pdf">PDF</a></div></aside>
+<main><nav class="crumbs" aria-label="Migas de pan"><a href="../index.html">Portada</a> <span class="sep">›</span> <span>Sesión 3</span></nav>
+<h1>Sesión 3 – AWS CLI y servicio S3</h1>
+<section><h2>Presentaciones</h2><div class="cards">
+<article class="card"><h3>AWS CLI</h3>
+<p class="meta">14 diapositivas</p>
+<p class="topics">características, instalación, configuración, ayuda</p>
+<div class="actions"><a class="file" href="../03_Sesion3/Presentaciones/CLI.pptx"><span class="badge b-pptx">PPTX</span>CLI.pptx<span class="size">2.1 MB</span></a><a class="ext" href="https://docs.google.com/presentation/d/14R2AP-V5k6A2IaZexSwz8-VyV-QRlSN42q7yUqMsIdc/edit" target="_blank" rel="noopener">Ver en Google Slides <span aria-hidden="true">↗</span></a></div></article>
+<article class="card"><h3>S3. Servicio S3</h3>
+<p class="meta">37 diapositivas</p>
+<p class="topics">características, ejemplos, creación de buckets, políticas de acceso</p>
+<div class="actions"><a class="file" href="../03_Sesion3/Presentaciones/S3.%20Servicio%20S3.pptx"><span class="badge b-pptx">PPTX</span>S3. Servicio S3.pptx<span class="size">2.7 MB</span></a><a class="ext" href="https://docs.google.com/presentation/d/1wIzWRzdxPzZU4Ah8sxV-4Nclm2NHMbaZBKNhEzMRA9Y/edit" target="_blank" rel="noopener">Ver en Google Slides <span aria-hidden="true">↗</span></a></div></article>
+</div></section><section><h2>Prácticas y ejercicios</h2>
+<article class="task"><h3>Tarea sesión 3 – Actividades no presenciales (buckets S3 y web estática)</h3>
+<div class="downloads"><a class="file" href="../03_Sesion3/Practicas_y_ejercicios/Actividades%20no%20presenciales%20sesi%C3%B3n%203.docx"><span class="badge b-docx">DOCX</span>Enunciado (.docx)<span class="size">36.6 KB</span></a><a class="file" href="../03_Sesion3/Practicas_y_ejercicios/Actividades%20no%20presenciales%20sesi%C3%B3n%203.txt"><span class="badge b-txt">TXT</span>Enunciado original (.txt)<span class="size">1.2 KB</span></a></div>
+<div class="statement"><h4>﻿Actividades no presenciales, sesión 3.</h4>
+<p>1. ¿Cuáles son las diferentes categorías de los buckets S3? ¿Qué propósito tiene cada uno?</p>
+<p>2. ¿Cuánto costaría mantener un bucket S3 estándar para guardar un tera de objetos durante un año? ¿Y en la modalidad Deep Glacier? Usa la región París para menor latencia.</p>
+<p>3. Explica los pasos que darás para crear un bucket que llamarás “fotos” y subir las fotos que encontrarás en gatitos.zip.</p>
+<p>4. Crea otro bucket llamado (da igual si se hace por consola de administración o por terminal)  “videos” que tenga control de versiones, sea público y que aloje el vídeo gatito adorable.zip.</p>
+<p>5. Desde la consola web. Crea otro bucket que sea público denominado web-estatica.</p>
+<p>1. Este bucket deberá contener una pequeña página index.html que contenga las fotos y el vídeo que están alojadas en los buckets creados anteriormente. (En la pestaña sesión 3, tienes un generador html online para mayor rapidez)</p>
+<p>6. Configura el bucket para que pueda mostrar páginas web estáticas.</p>
+<p>Para la entrega de este ejercicio se entregará documento con los pantallazos correspondientes a cada paso y la prueba de que la página está cargada y mostrando las imágenes y vídeo.</p></div><h4>Política de acceso a objetos (recurso de la tarea)</h4><pre><code>{
+  &quot;Version&quot;: &quot;2012-10-17&quot;,
+  &quot;Statement&quot;: [
+    {
+      &quot;Effect&quot;: &quot;Allow&quot;,
+      &quot;Principal&quot;: &quot;*&quot;,
+      &quot;Action&quot;: [
+        &quot;s3:GetObject&quot;
+      ],
+      &quot;Resource&quot;: &quot;arn:aws:s3:::YOUR_BUCKET_NAME/*&quot;
+    }
+  ]
+}</code></pre></article></section><section><h2>Recursos y enlaces</h2>
+<h3>Archivos del curso</h3><ul class="files"><li><a class="file" href="../03_Sesion3/Recursos/gatitos.zip"><span class="badge b-zip">ZIP</span>gatitos.zip (fotos para el bucket «fotos»)<span class="size">991.4 KB</span></a></li><li><a class="file" href="../03_Sesion3/Recursos/Plantilla.rar"><span class="badge b-rar">RAR</span>Plantilla.rar (plantilla web)<span class="size">10.7 MB</span></a></li><li><a class="file" href="../03_Sesion3/Recursos/politica%20acceso%20objetos.txt"><span class="badge b-txt">TXT</span>Política de acceso a objetos (JSON)<span class="size">228 B</span></a></li></ul>
+<h3>Enlaces externos</h3><ul class="links"><li><a class="ext" href="https://html-online.com/editor/" target="_blank" rel="noopener">Generador HTML <span aria-hidden="true">↗</span></a></li><li><a class="ext" href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/HostingWebsiteOnS3Setup.html" target="_blank" rel="noopener">Crear un sitio estático en S3 <span aria-hidden="true">↗</span></a></li><li><a class="ext" href="https://aws.amazon.com/es/blogs/aws/aws-policy-generator/" target="_blank" rel="noopener">Generador de políticas de S3 <span aria-hidden="true">↗</span></a></li><li><a class="ext" href="https://docs.google.com/document/d/1FA-GvkYbiHYvOdFfdhfaHDAMgtRok5UG9-s2TY305B0/edit" target="_blank" rel="noopener">Actividad sesión 3 (Google Doc) <span aria-hidden="true">↗</span></a></li><li><a class="ext" href="https://educacionadistancia.juntadeandalucia.es/profesorado/mod/resource/view.php?id=1200366" target="_blank" rel="noopener">Vídeo «Gatito adorable» (en Moodle) <span aria-hidden="true">↗</span></a></li></ul>
+</section>
+<nav class="prevnext"><a class="prev" href="sesion2.html">← Sesión 2</a><a class="next" href="sesion4.html">Sesión 4 →</a></nav>
+<footer>Materiales del curso «FP: AWS Amazon Web Service: Cloud Computing» (262116GE013) · Aula Virtual del Profesorado – Junta de Andalucía · Copia offline generada el 26/11/2026</footer>
+</main></div></body></html>

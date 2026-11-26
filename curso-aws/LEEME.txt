@@ -1,0 +1,7 @@
+Curso «FP: AWS Amazon Web Service: Cloud Computing» (262116GE013) – copia offline
+
+Abre el archivo index.html con tu navegador para navegar por los materiales.
+
+Si descargaste el paquete en dos partes (parte1 y parte2), descomprime AMBAS en la misma
+carpeta: las dos crean la carpeta «Curso_AWS_Cloud_Computing/» y se fusionan. Con solo la
+parte 1 la web funciona, pero los archivos de las sesiones que van en la parte 2 no abrirán.

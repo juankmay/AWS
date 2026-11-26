@@ -1,0 +1,46 @@
+﻿Actividades no presenciales, sesión 1.
+
+
+1. Hemos visto los diferentes tipos de servicios que se pueden ofrecer a través de las tecnologías cloud. (IaaS, PaaS, SaaS) 
+Para los tres principales proveedores de servicios Cloud (AWS, Azure, Google), realiza una tabla comparativa que indique algún producto que esté dentro de cada una de estas tres categorías.
+
+
+
+
+Proveedor
+	IaaS
+	PaaS
+	Saas
+	AWS
+	
+
+	
+
+	
+
+	Azure
+	
+
+	
+
+	
+
+	Google
+	
+
+	
+
+	
+
+	
+
+
+
+2. ¿Qué es una región, una zona de disponibilidad y una ubicación de borde? ¿Cuántas regiones hay en Europa? ¿Por qué conviene usar la más cercana en nuestro caso? Usa la herramienta Cloudping para comprobar tu respuesta.
+
+
+3. Atendiendo a las calculadoras que la mayoría de proveedores, realiza una tabla comparativa de lo que saldría mensualmente una instancia con las siguientes características en los tres proveedores de servicio más conocidos. La máquina debería tener 4 GB de RAM, 30 GB de disco y dos vCPU
+
+
+4. Lee el artículo de la revista Datacentermarket que puedes encontrar en el enlace “Costes mantenimiento de un CPD propio” del material de la sesión 1, vemos los costes que pueden acarrear la idea de montar un CPD en las instalaciones de una empresa. ¿Merece la pena? ¿Qué variables influyen para pensar en descartar la idea?
+5. ¿En qué influye la economía de escala en el abaratamiento de costes de las nubes públicas?

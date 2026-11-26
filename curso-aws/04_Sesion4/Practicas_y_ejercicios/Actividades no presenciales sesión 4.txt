@@ -1,0 +1,23 @@
+﻿Actividades no presenciales, sesión 5.
+
+
+En la VPC que hemos configurado en sesiones anteriores, (VPC con dos subredes, una privada y otra pública con salida a Internet) vamos a crear una instancia con la imagen del sistema Debian.
+
+
+Montaremos un sistema de almacenamiento EFS que llamarás wordpress_files en un directorio que crearás en la carpeta /files que estará en /home/wordpress de la instancia. 
+Dentro del sistema de archivos crea los directorios /imagenes y /docs.
+La estructura de directorios será la siguiente:
+                /home|
+                         ->wordpress|
+                                             ->files|
+ ->imagenes
+                                                         ->docs        
+
+
+Comprueba que has podido montar correctamente el sistema de archivos y puedes escribir en él. (Habrá que cambiar propietarios) Dentro de imágenes, descarga wordpress:  wget https://wordpress.org/latest.tar.gz
+
+
+Monta la estructura de directorios creada en otra instancia a la que deberás conectar el sistema de archivos wordpress_files y comprueba que los directorios están disponibles igualmente.
+
+
+Para completar este ejercicio entrega un documento con capturas de pantalla que demuestren que has realizado los pasos anteriores.

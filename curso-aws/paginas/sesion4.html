@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sesión 4 – EFS, CloudWatch y RDS · Curso AWS Cloud Computing</title>
+<link rel="stylesheet" href="../assets/estilo.css"></head>
+<body>
+<header class="topbar"><button class="menubtn" onclick="document.body.classList.toggle('navopen')" aria-label="Menú">☰</button>
+<a class="brand" href="../index.html"><span class="logo">AWS</span><span>Cloud Computing<small>262116GE013 · CEP Bollullos Par del Condado – Valverde del Camino</small></span></a></header>
+<div class="wrap">
+<aside class="sidebar"><nav aria-label="Secciones"><ul><li><a href="../index.html" class="">Portada</a></li>
+<li><a href="../paginas/inicio.html" class="">Inicio</a></li>
+<li><a href="../paginas/sesion1.html" class="">Sesión 1</a></li>
+<li><a href="../paginas/sesion2.html" class="">Sesión 2</a></li>
+<li><a href="../paginas/sesion3.html" class="">Sesión 3</a></li>
+<li><a href="../paginas/sesion4.html" class="active">Sesión 4</a></li>
+<li><a href="../paginas/sesion5.html" class="">Sesión 5</a></li>
+<li><a href="../paginas/manual-wordpress.html" class="">Manual WordPress</a></li>
+<li><a href="../paginas/extra.html" class="">Extra</a></li>
+<li><a href="../paginas/fin.html" class="">Fin</a></li>
+<li><a href="../paginas/no-incluido.html" class="">No incluido</a></li></ul></nav>
+<div class="sidefoot"><a href="../Materiales_curso_AWS_Cloud_Computing.docx">Documento Word</a> · <a href="../Materiales_curso_AWS_Cloud_Computing.pdf">PDF</a></div></aside>
+<main><nav class="crumbs" aria-label="Migas de pan"><a href="../index.html">Portada</a> <span class="sep">›</span> <span>Sesión 4</span></nav>
+<h1>Sesión 4 – EFS, CloudWatch y RDS</h1>
+<p class="note">La presentación «S5. RDS» está publicada dentro de la Sesión 4 en el aula virtual, por eso aparece aquí.</p><section><h2>Presentaciones</h2><div class="cards">
+<article class="card"><h3>Elastic File System (EFS)</h3>
+<p class="meta">34 diapositivas</p>
+<p class="topics">sistemas de almacenamiento, EFS, implementación, asociación a una instancia</p>
+<div class="actions"><a class="file" href="../04_Sesion4/Presentaciones/EFS.pptx"><span class="badge b-pptx">PPTX</span>EFS.pptx<span class="size">2.8 MB</span></a><a class="ext" href="https://docs.google.com/presentation/d/119WERJd8lrXoFOVcMpZNTPgvMovEuYbTqQ6tdWOIdy4/edit" target="_blank" rel="noopener">Ver en Google Slides <span aria-hidden="true">↗</span></a></div></article>
+<article class="card"><h3>S4. Monitorización CloudWatch</h3>
+<p class="meta">13 diapositivas</p>
+<p class="topics">monitorización, CloudWatch, ejemplo con EFS</p>
+<div class="actions"><a class="file" href="../04_Sesion4/Presentaciones/S4.%20Monitorizaci%C3%B3n%20Cloudwatch.pptx"><span class="badge b-pptx">PPTX</span>S4. Monitorización Cloudwatch.pptx<span class="size">761.8 KB</span></a><a class="ext" href="https://docs.google.com/presentation/d/1Kn-_-4UoqCBoM1qRoPQZsM5nZ96UZAHwk2p_X65tTiY/edit" target="_blank" rel="noopener">Ver en Google Slides <span aria-hidden="true">↗</span></a></div></article>
+<article class="card"><h3>S5. RDS – Relational Database Service</h3>
+<p class="meta">29 diapositivas</p>
+<p class="topics">bases de datos en AWS, RDS, implementación</p>
+<div class="actions"><a class="file" href="../04_Sesion4/Presentaciones/S5.%20RDS.pptx"><span class="badge b-pptx">PPTX</span>S5. RDS.pptx<span class="size">3.1 MB</span></a><a class="ext" href="https://docs.google.com/presentation/d/1IH-laSacoTe9B3agV4LIRPJJBcqeLgP7M516wkIxanQ/edit" target="_blank" rel="noopener">Ver en Google Slides <span aria-hidden="true">↗</span></a></div></article>
+</div></section><section><h2>Prácticas y ejercicios</h2>
+<article class="task"><h3>Tarea sesión 4 – Actividades no presenciales (EFS)</h3>
+<div class="downloads"><a class="file" href="../04_Sesion4/Practicas_y_ejercicios/Actividades%20no%20presenciales%20sesi%C3%B3n%204.docx"><span class="badge b-docx">DOCX</span>Enunciado (.docx)<span class="size">36.6 KB</span></a><a class="file" href="../04_Sesion4/Practicas_y_ejercicios/Actividades%20no%20presenciales%20sesi%C3%B3n%204.txt"><span class="badge b-txt">TXT</span>Enunciado original (.txt)<span class="size">1.3 KB</span></a></div>
+<div class="statement"><h4>﻿Actividades no presenciales, sesión 5.</h4>
+<p>En la VPC que hemos configurado en sesiones anteriores, (VPC con dos subredes, una privada y otra pública con salida a Internet) vamos a crear una instancia con la imagen del sistema Debian.</p>
+<p>Montaremos un sistema de almacenamiento EFS que llamarás wordpress_files en un directorio que crearás en la carpeta /files que estará en /home/wordpress de la instancia.</p>
+<p>Dentro del sistema de archivos crea los directorios /imagenes y /docs.</p>
+<p>La estructura de directorios será la siguiente:</p>
+<pre><code>/home
+ └── wordpress
+      └── files
+           ├── imagenes
+           └── docs</code></pre>
+<p>Comprueba que has podido montar correctamente el sistema de archivos y puedes escribir en él. (Habrá que cambiar propietarios) Dentro de imágenes, descarga wordpress:  wget https://wordpress.org/latest.tar.gz</p>
+<p>Monta la estructura de directorios creada en otra instancia a la que deberás conectar el sistema de archivos wordpress_files y comprueba que los directorios están disponibles igualmente.</p>
+<p>Para completar este ejercicio entrega un documento con capturas de pantalla que demuestren que has realizado los pasos anteriores.</p></div><p class="note">El archivo original de esta sesión lleva el título «Actividades no presenciales, sesión 5.»; se respeta el texto tal cual.</p></article></section><section><h2>Recursos y enlaces</h2>
+<h3>Enlaces externos</h3><ul class="links"><li><a class="ext" href="https://docs.aws.amazon.com/es_es/efs/latest/ug/whatisefs.html" target="_blank" rel="noopener">Documentación oficial EFS <span aria-hidden="true">↗</span></a></li><li><a class="ext" href="https://tecadmin.net/how-to-install-mysql-8-on-amazon-linux-2/" target="_blank" rel="noopener">Instalación MySQL en instancia Amazon Linux <span aria-hidden="true">↗</span></a></li><li><a class="ext" href="https://docs.aws.amazon.com/es_es/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html#UsingWithRDS.SSL.CertificatesDownload" target="_blank" rel="noopener">Certificados SSL para RDS <span aria-hidden="true">↗</span></a></li><li><a class="ext" href="https://docs.google.com/document/d/1MMGUswbsdnFAmGjC5BiiILAoafKe7G0_E-_oKf9EEoE/edit" target="_blank" rel="noopener">Actividad voluntaria sesión 4 (Google Doc) <span aria-hidden="true">↗</span></a></li></ul>
+</section>
+<nav class="prevnext"><a class="prev" href="sesion3.html">← Sesión 3</a><a class="next" href="sesion5.html">Sesión 5 →</a></nav>
+<footer>Materiales del curso «FP: AWS Amazon Web Service: Cloud Computing» (262116GE013) · Aula Virtual del Profesorado – Junta de Andalucía · Copia offline generada el 26/11/2026</footer>
+</main></div></body></html>

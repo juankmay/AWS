@@ -1,0 +1,15 @@
+﻿Actividad no presencial, sesión 5.
+
+
+Documentamos cómo hacemos para configurar un servidor apache en una instancia Debian funcionando y que aloje un sistema wordpress.
+
+
+Toda esta infraestructura será realizada en la VPC que hemos hecho en ejercicios anteriores.
+
+
+La base de datos deberá estar en una instancia RDS que estará funcionando en la subred privada.
+
+
+
+
+Para dar por válido el ejercicio, adjunta pantallazos de las configuraciones hechas para poner en marcha la infraestructura.

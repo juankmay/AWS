@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual: instalación de WordPress en EC2 con RDS y EFS · Curso AWS Cloud Computing</title>
+<link rel="stylesheet" href="../assets/estilo.css"></head>
+<body>
+<header class="topbar"><button class="menubtn" onclick="document.body.classList.toggle('navopen')" aria-label="Menú">☰</button>
+<a class="brand" href="../index.html"><span class="logo">AWS</span><span>Cloud Computing<small>262116GE013 · CEP Bollullos Par del Condado – Valverde del Camino</small></span></a></header>
+<div class="wrap">
+<aside class="sidebar"><nav aria-label="Secciones"><ul><li><a href="../index.html" class="">Portada</a></li>
+<li><a href="../paginas/inicio.html" class="">Inicio</a></li>
+<li><a href="../paginas/sesion1.html" class="">Sesión 1</a></li>
+<li><a href="../paginas/sesion2.html" class="">Sesión 2</a></li>
+<li><a href="../paginas/sesion3.html" class="">Sesión 3</a></li>
+<li><a href="../paginas/sesion4.html" class="">Sesión 4</a></li>
+<li><a href="../paginas/sesion5.html" class="">Sesión 5</a></li>
+<li><a href="../paginas/manual-wordpress.html" class="active">Manual WordPress</a></li>
+<li><a href="../paginas/extra.html" class="">Extra</a></li>
+<li><a href="../paginas/fin.html" class="">Fin</a></li>
+<li><a href="../paginas/no-incluido.html" class="">No incluido</a></li></ul></nav>
+<div class="sidefoot"><a href="../Materiales_curso_AWS_Cloud_Computing.docx">Documento Word</a> · <a href="../Materiales_curso_AWS_Cloud_Computing.pdf">PDF</a></div></aside>
+<main><nav class="crumbs" aria-label="Migas de pan"><a href="../index.html">Portada</a> <span class="sep">›</span> <span>Manual WordPress</span></nav>
+<h1>Manual: instalación de WordPress en EC2 con RDS y EFS</h1>
+<p class="note">Texto del manual tal como se descargó del aula virtual; las capturas de pantalla del original no están incluidas.</p><div class="downloads"><a class="file" href="../05_Sesion5/Recursos/Instalaci%C3%B3n%20Wordpress%20en%20Instancia%20EC2.docx"><span class="badge b-docx">DOCX</span>Instalación Wordpress en Instancia EC2.docx<span class="size">38.6 KB</span></a><a class="file" href="../05_Sesion5/Recursos/Instalaci%C3%B3n%20Wordpress%20en%20Instancia%20EC2.txt"><span class="badge b-txt">TXT</span>Instalación Wordpress en Instancia EC2.txt<span class="size">6.8 KB</span></a></div><div class="statement manual"><h3>1. Introducción.</h3>
+<p>La idea de este manual es configurar un servidor web apache montado en una instancia EC2 Debian con un sistema de almacenamiento en EFS y la base de datos que esté gestionada por RDS en una subred privada.</p>
+<p>Para ello necesitaremos primeramente un VPC que tenga dos subredes públicas y dos privadas.</p>
+<p>El objeto de crear dos subredes públicas es construir al final del ejercicio un balanceador de carga que permita servir contenidos en función de la carga de los servidores.</p>
+<p>Para crear las subredes consulta la documentación de la sesión 1 en el apartado VPC. Para mayor facilidad las vamos a crear a partir del asistente VPC y más del servicio VPC.</p>
+<h3>2. Creación de instancias</h3>
+<p>Lanzaremos una instancia con una AMI debian dentro de la subred pública 1.</p>
+<p>La llamaremos servidorwordpress. Asegúrate que esté en la VPC anteriormente creada.</p>
+<p>El grupo de seguridad lo llamaremos seguridadwordpress.</p>
+<p>Nos aseguramos de que el puerto 80 está abierto.</p>
+<p>No nos preocupamos por el espacio del volúmen EBS puesto que más adelante conectaremos un espacio de almacenamiento EFS para que wordpress almacene los datos.</p>
+<p>Comprobamos que la instancia está en funcionamiento y procedemos a conectarnos vía SSH. El nombre de usuario en este caso es “admin”</p>
+<h3>3. Apache y PHP</h3>
+<p>Instalamos el servidor apache mediante el comando</p>
+<pre><code>sudo apt update
+sudo apt install apache2
+sudo systemctl start apache2 (Para arrancar el servidor.)
+sudo systemctl enable apache2 (para que apache inicie cada vez que arranca la instancia.)</code></pre>
+<p>Comprobamos que el servidor está en funcionamiento llamando a la dirección IP o nombre DNS público que se ha asignado a la instancia.</p>
+<p>El directorio raíz está en /var/www/html</p>
+<p>Instalación de PHP</p>
+<p>Ahora es el momento de instalar el intérprete PHP que permitirá que el código fuente de Wordpress se ejecute correctamente:</p>
+<pre><code>sudo apt -y update &amp;&amp; sudo apt upgrade</code></pre>
+<p>Instalamos php como un módulo de Apache:</p>
+<pre><code>sudo apt install php8.2 libapache2-mod-php7.4 php7.4-cli</code></pre>
+<p>También necesitamos instalar mysql como módulo de apache:</p>
+<pre><code>sudo apt install php7.4-mysql</code></pre>
+<p>Y reiniciamos apache:</p>
+<pre><code>sudo systemctl restart apache2</code></pre>
+<p>Y comprobamos que php está finalmente instalado:</p>
+<h3>4. Creación de la base de datos.</h3>
+<p>Vamos al servicio RDS y creamos una base de datos del tipo MySQL:</p>
+<p>* Asignamos nombre, por ejemplo bdwordpress.</p>
+<p>* Dejamos el nombre de usuario admin.</p>
+<p>* Asignamos contraseña segura.</p>
+<p>Este paso que viene a continuación es fundamental para poder conectar la BD a Wordpress. ¡El nombre anteriormente dado es el nombre de la instancia!</p>
+<p>Una vez creada la base de datos deberemos hacer los ajustes necesarios en los grupos  de seguridad tanto de la instancia como de la base de datos para que la instancia pueda conectarse a la misma.</p>
+<p>Por último, una vez creada la base de datos, es necesario establecer la conexión con la instancia. RDS ofrece un asistente que se encargará de establecer los permisos necesarios en los grupos de seguridad de la instancia y la BD sin mayor complicación.</p>
+<p>Subrayado aparece la dirección de la BD para proporcionarla a Wordpress cuando se instale.</p>
+<p>Además hay que asegurarse que las reglas de entrada del grupo de seguridad de la BBDD permita entrar a la instancia donde se estará ejecutando Wordpress.</p>
+<h3>5. Elastic File System.</h3>
+<p>A continuación, deberemos crear el sistema de almacenamiento externo que vamos a conectar a la instancia y que más tarde conectaremos a wordpress.</p>
+<p>comprobamos que está creado:</p>
+<p>Tendremos que permitir que la instancia del servidor pueda entrar por lo que en el grupo de seguridad habrá que especificar una regla de entrada a tal efecto.</p>
+<p>Probamos a montar el sistema de almacenamiento EFS en el servidor:</p>
+<p>Si no hemos activado la resolución de nombres dentro de la subred, tendremos que montar el recurso a través de la IP.</p>
+<p>A partir de aquí, ya tenemos todo lo que necesitamos para instalar wordpress.</p>
+<h3>6. Descarga de Wordpress</h3>
+<p>Nos situamos dentro del directorio /var/www/html y descargamos los archivos de instalación de wordpress usando el comando wget https://wordpress.org/latest.tar.gz y descomprimimos el fichero que hemos descargado…</p>
+<pre><code>tar -xf latest.tar.gz</code></pre>
+<p>Creación de usuario y contraseña para wordpress</p>
+<p>En debian: apt install default-mysql-client</p>
+<p>Nos conectamos a la instancia de la base de datos. OJO: desde fuera de VPC no se va a poder hacer puesto que hemos creado la instancia de bbdd en una subred privada.</p>
+<p>Creamos Base de datos, usuario y contraseña:</p>
+<pre><code>mysql -u root -p
+CREATE DATABASE wordpress;
+CREATE USER &#x27;wordpress_user&#x27;@&#x27;%&#x27; IDENTIFIED BY &#x27;password123&#x27;;
+GRANT ALL PRIVILEGES ON wordpress.* TO &#x27;wordpress_user&#x27;@&#x27;%&#x27;;
+FLUSH PRIVILEGES;</code></pre>
+<p>Lanzamos la instalación simplemente llamando al servidor web en el navegador:</p>
+<p>Proporcionamos los datos que nos pide acerca de la base de datos y seguimos el asistente hasta completar la instalación de wordpress.</p>
+<p>Conexión de EFS a directorio WP-Content</p>
+<p>Ahora conectaremos EFS al directorio wp-content para almacenaje de fotos y multimedia.</p>
+<p>Primero creamos objeto EFS, con un nombre elegido.</p>
+<p>Nos aseguramos de que esté creado en la misma VPC</p>
+<p>Se asigna la regla de seguridad al objeto EFS de tal manera que se permita la entrada de peticiones NFS desde la IP privada de la instancia o del grupo de seguridad de la instancia.</p>
+<p>Antes de conectar la el directorio wp-content, es necesario hacerle una copia de seguridad al directorio llamándolo por ejemplo wp-content-old.</p>
+<p>Al directorio hay que darle propiedad usuario:grupo a www-data para que no de errores de escritura cuando desde wordpress se suban archivos.</p>
+<p>Creamos el directorio wp-content, lo vinculamos con el objeto EFS a través del comando que se proporciona a la hora de crearlo.</p>
+<pre><code># Copia de seguridad de wp-content
+sudo cp -r /var/www/html/wp-content /var/www/html/wp-content-old
+# Crear punto de montaje
+sudo mkdir /var/www/html/wp-content
+# Montar EFS
+sudo mount -t efs -o tls fs-xxxxxxxx:/ /var/www/html/wp-content
+# Restaurar contenido
+sudo cp -r /var/www/html/wp-content-old/* /var/www/html/wp-content/
+# Permisos
+sudo chown -R www-data:www-data /var/www/html/wp-content</code></pre></div>
+<nav class="prevnext"><a class="prev" href="sesion5.html">← Sesión 5</a><a class="next" href="extra.html">Extra →</a></nav>
+<footer>Materiales del curso «FP: AWS Amazon Web Service: Cloud Computing» (262116GE013) · Aula Virtual del Profesorado – Junta de Andalucía · Copia offline generada el 26/11/2026</footer>
+</main></div></body></html>

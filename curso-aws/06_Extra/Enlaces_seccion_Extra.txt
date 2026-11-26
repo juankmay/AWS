@@ -1,0 +1,17 @@
+Sección Extra – enlaces
+
+- Documentos y guías técnicas de AWS: https://aws.amazon.com/es/whitepapers/
+- Documentación general AWS: https://docs.aws.amazon.com/index.html
+- Tutoriales: https://aws.amazon.com/es/getting-started/hands-on/
+- Laboratorios: https://workshops.aws/
+- Guías Ramp-up: https://aws.amazon.com/es/training/ramp-up-guides/
+- Machine Learning University: https://aws.amazon.com/es/machine-learning/mlu/
+- AWS Skill Builder: https://explore.skillbuilder.aws/learn
+- AWS Cloud Quest: https://explore.skillbuilder.aws/learn/course/external/view/elearning/11458/aws-cloud-quest-cloud-practitioner
+- Github AWS: https://github.com/aws
+- AWS samples: https://github.com/aws-samples
+- Machine Learning Samples: https://studiolab.sagemaker.aws/import/github/aws-samples/aws-machine-learning-university-accelerated-tab/blob/master/MLU-MAIN.ipynb
+- AWS Morning Brief (podcast): https://www.lastweekinaws.com/podcast/aws-morning-brief/
+- Official AWS Podcast: https://aws.amazon.com/es/podcasts/aws-podcast/
+- AWS Bites (podcast): https://awsbites.com/
+- Podcast para desarrolladores: https://aws.amazon.com/es/developer/podcast/

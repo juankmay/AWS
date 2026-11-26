@@ -1,0 +1,9 @@
+Cuestionario de valoración del curso
+
+En esta tarea se pide que contestes el cuestionario de valoración del curso que se encuentra en Séneca y subas una captura de pantalla del listado de encuestas realizadas, donde aparecerá este curso tras haber cumplimentado el cuestionario.
+1. Entra en Séneca e identifícate eligiendo el perfil "Profesorado".
+2. Ve al menú "Personal -> Actividad Formativa -> Encuestas". Selecciona en el desplegable "Actividades" la de este curso y rellena la encuesta.
+3. Una vez completada, ve a "Personal -> Actividad Formativa -> Historial de Encuestas", selecciona el año académico actual, haz una captura de pantalla donde aparezca el curso y guárdala.
+Una vez realizada la captura: pulsa "Agregar entrega" al pie de la página, sube la imagen en "Archivos enviados" y pulsa "Guardar cambios".
+
+Enlace: https://www.juntadeandalucia.es/educacion/senecav2/seneca

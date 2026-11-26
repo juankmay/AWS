@@ -1,0 +1,100 @@
+﻿Actividades no presenciales, sesión 2.
+
+
+1. Explica de qué manera se accede al panel de control de AWS a través del learner lab que tienes asignado.
+2. Rellena la siguiente tabla con los conceptos aprendidos en clase o utilizando la documentación proporcionada:
+
+
+Servicio
+	Ubicación
+	¿Qué es?
+¿Qué hace?
+	Ejemplo
+	AWS Identity and Access Management (IAM)
+	 
+	 
+	 
+	Amazon Elastic Compute Cloud (Amazon EC2)
+	 
+	 
+	 
+	Amazon Simple Storage Service (Amazon S3)
+	 
+	 
+	 
+	Amazon Elastic Block Store (Amazon EBS)
+	 
+	 
+	 
+	Amazon Virtual Private Cloud (Amazon VPC)
+	 
+	 
+	 
+	Amazon Relational Database Service (Amazon RDS)
+	 
+	 
+	 
+	AWS Lambda
+	
+
+	
+
+	
+
+	Amazon DynamoDB
+	
+
+	
+
+	
+
+	Amazon CloudWatch
+	
+
+	
+
+	
+
+	AWS CloudTrail
+	
+
+	
+
+	
+
+	
+
+
+
+3. Creación de VPC
+
+
+Vamos a crear un VPC con las siguientes condiciones:
+Se trata de montar una infraestructura para una empresa que va a tener dos subredes, una pública y otra privada. Cada una de las subredes estará dispersa en dos zonas de disponibilidad de la región para más disponibilidad y seguridad.
+La zona pública deberá tener salida a Internet a través de un Gateway propio creado ad-hoc para el VPC. Prueba a conectar otro Gateway ¿Qué ocurre?
+El rango de direcciones del VPC será el CIDR 10.0.0.0/16 y cada una de las dos subredes pública y privada tendrán los CIDR 10.0.1.0/24, 10.0.2.0/24 respectivamente.
+Las subredes públicas se llamarán publica_vpc y privada_vpc.
+Se creará una tabla de enrutamiento que permita salida a internet a la subred públicas pero no a la privada
+
+
+El esquema de lo que se requiere es el siguiente:
+
+
+  
+
+
+
+Ficha técnica:
+
+
+* Nombre VPC: VPC_<tusiniciales>
+* Subred pública: vpc_publico
+* subred privada: vpc_privado
+* CIDR VPC: 10.0.0.0/16
+* CIDR público: 10.0.1.0/24
+* CIDR privado: 10.0.2.0/24
+* Salida a internet: subred pública.
+
+
+Una vez creada la VPC, deberás mantenerla porque será la base con la que más adelante crearemos instancias y otros servicios.
+Una vez creada la VPC crea una instancia EC2 de Amazon Linux en la subred pública y comprueba que tienes salida a internet haciendo ping a google.

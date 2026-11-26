@@ -1,0 +1,8 @@
+FP: AWS Amazon Web Service: Cloud Computing
+Código: 262116GE013
+CEP Bollullos Par del Condado – Valverde del Camino
+Aula Virtual del Profesorado: https://educacionadistancia.juntadeandalucia.es/profesorado/course/view.php?id=25290
+
+Guías paso a paso (Google Sites, requieren cuenta g.educaand.es):
+  - VPC: https://sites.google.com/g.educaand.es/curso-aws/vpc
+  - EC2: https://sites.google.com/g.educaand.es/curso-aws/ec2
